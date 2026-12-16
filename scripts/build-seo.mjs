@@ -3,12 +3,7 @@ import { dirname, join } from 'node:path';
 import { getPageSeo, getProfileData, getSeoTags, pages, site } from '../src/lib/siteSeo.js';
 
 const output = 'dist';
-const origin = new URL(
-  process.env.SEO_SITE_URL?.trim() ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : site.defaultOrigin),
-);
+const origin = new URL(process.env.SEO_SITE_URL?.trim() || site.defaultOrigin);
 
 if (origin.protocol !== 'https:' || origin.username || origin.password || origin.pathname !== '/' || origin.search || origin.hash) {
   throw new Error('SEO_SITE_URL must be an HTTPS origin such as https://example.com.');
