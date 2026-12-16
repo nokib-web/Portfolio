@@ -65,9 +65,9 @@ const About = ({ aboutAnchorRef }) => {
                 <span className="p-2 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400">
                     <span className="material-icons-outlined">person</span>
                 </span>
-                <h1 className="text-4xl md:text-5xl font-bold font-display text-slate-900 dark:text-white">
+                <h2 className="text-4xl md:text-5xl font-bold font-display text-slate-900 dark:text-white">
                     About Me
-                </h1>
+                </h2>
             </div>
 
             <div className="flex flex-col lg:flex-row gap-6 lg:gap-12">
@@ -84,14 +84,14 @@ const About = ({ aboutAnchorRef }) => {
                 </div>
 
                 <div className="lg:w-2/3 about-content">
-                    <h2 className="text-3xl font-bold font-display bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400 mb-6">
+                    <h3 className="text-3xl font-bold font-display bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400 mb-6">
                         Crafting Digital Experiences with Purpose
-                    </h2>
+                    </h3>
 
                     <div className="space-y-6 text-slate-600 dark:text-slate-400 leading-relaxed text-lg font-body">
 
                         <p>
-                            I’m Nazmul Hasan Nokib — a Full-Stack Web Developer driven by a deep fascination for how ideas
+                            I’m Nazmul Hasan Nokib (<span lang="bn">নাজমুল হাসান নকিব</span>), a Full-Stack Web Developer in Bangladesh. I’m interested in how ideas
                             transform into interactive digital experiences. My journey started with a tiny
                             “Hello World,” but quickly evolved into an obsession with understanding the full
                             lifecycle of modern web development: architecture, performance, UX, and everything in between.
