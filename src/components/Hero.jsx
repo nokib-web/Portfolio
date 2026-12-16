@@ -56,9 +56,8 @@ const Hero = ({ heroAnchorRef }) => {
               variants={itemVariants}
               className="text-4xl md:text-6xl lg:text-7xl font-extrabold font-display text-slate-900 dark:text-white mb-6 tracking-tight leading-tight"
             >
-              Hi, I'm{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-primary-600 dark:from-primary-300 dark:to-primary-500 relative">
-                Nokib
+                Nazmul Hasan Nokib
                 <svg className="absolute w-full h-3 -bottom-1 left-0 text-primary-400 opacity-40" viewBox="0 0 100 10" preserveAspectRatio="none">
                   <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="3" fill="none" />
                 </svg>
@@ -80,7 +79,7 @@ const Hero = ({ heroAnchorRef }) => {
               variants={itemVariants}
               className="mt-4 text-base md:text-lg text-slate-650 dark:text-slate-400 leading-relaxed max-w-xl font-light"
             >
-              I enjoy crafting responsive web solutions using modern technologies like{' '}
+              I’m a full-stack web developer in Bangladesh. I build responsive web applications and e-commerce storefronts with{' '}
               <span className="text-slate-900 dark:text-slate-200 font-semibold">Next.js</span>,{' '}
               <span className="text-slate-900 dark:text-slate-200 font-semibold">React</span>, and{' '}
               <span className="text-slate-900 dark:text-slate-200 font-semibold">Node.js</span>.
@@ -113,6 +112,10 @@ const Hero = ({ heroAnchorRef }) => {
                 </Magnetic>
               </div>
             </motion.div>
+
+            <motion.a variants={itemVariants} href="/ecommerce-development" className="mt-4 text-sm font-semibold text-primary-600 dark:text-primary-300 underline underline-offset-4">
+              Explore my e-commerce development projects
+            </motion.a>
 
             {/* Problem Solving Links */}
             <motion.div 

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.png">
+  <title>E-commerce Development Portfolio | Nazmul Hasan Nokib</title>
+  <style>
+    body { margin: 0; background: #faf6ee; color: #201d28; font: 1.0625rem/1.65 system-ui, sans-serif; }
+    main { max-width: 70rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    nav, .project-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    a { color: #1d3855; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    header { max-width: 54rem; margin: 3rem 0 2rem; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 6vw, 4.5rem); line-height: 1.05; letter-spacing: -.04em; }
+    h2 { margin: 0; line-height: 1.15; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem; }
+    article { border: 3px solid #201d28; background: #fff; box-shadow: 5px 5px #201d28; padding: 1.5rem; }
+    .contact { margin-top: 2rem; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <nav aria-label="Portfolio">
+      <a href="/">Nazmul Hasan Nokib</a>
+      <a href="/developer">Developer portfolio</a>
+      <a href="/developer/blog">Developer blog</a>
+    </nav>
+    <header>
+      <h1>E-commerce Development Portfolio</h1>
+      <p>I’m Nazmul Hasan Nokib, a full-stack developer in Bangladesh. These Next.js projects show how I build online storefronts, product catalogs, and tools for managing inventory.</p>
+    </header>
+    <section class="projects" aria-label="E-commerce projects">
+      <article>
+        <h2>NexCart</h2>
+        <p>A storefront that takes shoppers from product discovery to checkout. It includes category filters, a shopping cart, a wishlist, and an admin dashboard.</p>
+        <p>Built with Next.js, React, and MongoDB.</p>
+        <div class="project-links">
+          <a href="https://nexcart-mu.vercel.app/">NexCart demo</a>
+          <a href="https://github.com/nokib-web/NexCart">NexCart source code</a>
+        </div>
+      </article>
+      <article>
+        <h2>Custom Spark</h2>
+        <p>A product catalog with live search, sorting, and filters. It includes authentication and product management, with page-specific metadata to help shoppers find products.</p>
+        <p>Built with Next.js, NextAuth.js, Prisma, and PostgreSQL.</p>
+        <div class="project-links">
+          <a href="https://custom-spark.vercel.app/">Custom Spark demo</a>
+          <a href="https://github.com/nokib-web/CustomSpark">Custom Spark source code</a>
+        </div>
+      </article>
+    </section>
+    <p class="contact"><a href="/developer#contact">Contact me about an e-commerce project</a></p>
+  </main>
+</body>
+
+</html>

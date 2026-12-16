@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import DeveloperLayout from './layouts/DeveloperLayout';
 import Home from './components/Home';
 import Blog from './components/Blog/Blog';
@@ -11,6 +11,16 @@ import AdminLayout from './pages/Admin/AdminLayout';
 import Login from './pages/Admin/Login';
 import Dashboard from './pages/Admin/Dashboard';
 import { appConfig } from './config';
+import { getPageSeo } from './lib/siteSeo';
+import { getSiteOrigin, updateDocumentSeo } from './lib/documentSeo';
+
+function PageSeo() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    updateDocumentSeo(getPageSeo(pathname, getSiteOrigin()));
+  }, [pathname]);
+  return null;
+}
 
 function LandingWrapper() {
   const [viewMode, setViewMode] = useState(() => {
@@ -35,6 +45,7 @@ function LandingWrapper() {
 function App() {
   return (
     <Router>
+      <PageSeo />
       <Routes>
         {/* Landing page to select a persona */}
         <Route path="/" element={<LandingWrapper />} />

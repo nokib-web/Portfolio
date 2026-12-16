@@ -8,6 +8,8 @@ import Subscribe from './Subscribe'
 import BlogSidebar from './BlogSidebar'
 import { appConfig } from '../../config'
 import { getPersonaById } from '../../data/personasData'
+import { getPageSeo, site } from '../../lib/siteSeo'
+import { getSiteOrigin, updateDocumentSeo } from '../../lib/documentSeo'
 
 /* ── Table of Contents ────────────────────────────────────────── */
 function TOC({ headings, activeId }) {
@@ -172,6 +174,19 @@ export default function BlogPost() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
     const postUrl = typeof window !== 'undefined' ? window.location.href : ''
+
+    useEffect(() => {
+        if (loading || !post?.title || post.slug !== slug) return
+        const origin = getSiteOrigin()
+        const pathname = location.pathname.replace(/\/+$/, '')
+        updateDocumentSeo({
+            ...getPageSeo(pathname, origin),
+            title: `${post.title} | ${site.name}`,
+            description: post.description || post.excerpt || `Read ${post.title} by ${site.name}.`,
+            url: new URL(pathname, origin).href,
+            type: 'article',
+        })
+    }, [loading, location.pathname, post, slug])
 
     /* Read progress bar & Heading Tracker */
     useEffect(() => {

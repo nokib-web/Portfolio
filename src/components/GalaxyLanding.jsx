@@ -25,7 +25,10 @@ const GalaxyLanding = ({ onViewModeChange }) => {
     setStars(newStars);
   }, []);
 
-  const handlePlanetClick = (route) => {
+  const handlePlanetClick = (event, route) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (isNavigating) return;
     setIsNavigating(true);
     setTimeout(() => {
       navigate(route);
@@ -83,9 +86,13 @@ const GalaxyLanding = ({ onViewModeChange }) => {
         <h1 className="text-sm md:text-xl font-bold tracking-[0.2em] md:tracking-[0.25em] uppercase bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-slate-200 to-slate-400 leading-tight">
           Nazmul Hasan Nokib
         </h1>
-        <p className="text-[8px] md:text-[10px] text-slate-500 uppercase tracking-[0.2em] md:tracking-[0.3em] mt-1 font-mono">
-          Interactive Universe Portfolio
+        <p lang="bn" className="mt-1 text-xs text-slate-300">নাজমুল হাসান নকিব</p>
+        <p className="text-[10px] text-slate-300 uppercase tracking-wider mt-1 font-mono">
+          Full-Stack Developer Portfolio
         </p>
+        <a href="/ecommerce-development" className="inline-block mt-2 text-xs text-indigo-200 underline underline-offset-4">
+          E-commerce projects
+        </a>
       </div>
 
       {/* ── VIEW SWITCHER TOGGLE ──────────────────────────────────── */}
@@ -150,8 +157,9 @@ const GalaxyLanding = ({ onViewModeChange }) => {
             const isHovered = hoveredPersona?.id === persona.id;
 
             return (
-              <div
+              <a
                 key={persona.id}
+                href={persona.route}
                 className="absolute flex flex-col items-center justify-center cursor-pointer group z-30 animate-planet-counter-spin pointer-events-auto -translate-x-1/2 -translate-y-1/2"
                 style={{
                   top,
@@ -160,7 +168,7 @@ const GalaxyLanding = ({ onViewModeChange }) => {
                 }}
                 onMouseEnter={() => setHoveredPersona(persona)}
                 onMouseLeave={() => setHoveredPersona(null)}
-                onClick={() => handlePlanetClick(persona.route)}
+                onClick={(event) => handlePlanetClick(event, persona.route)}
               >
                 {/* Celestial Planet Body */}
                 <div className={`relative w-14 h-14 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full transition-all duration-300 overflow-hidden ring-1 ${
@@ -187,7 +195,7 @@ const GalaxyLanding = ({ onViewModeChange }) => {
                 <span className="mt-2 text-[9px] sm:text-xs md:text-sm font-bold tracking-[0.15em] uppercase text-slate-300 group-hover:text-white transition-colors duration-300 text-center max-w-[70px] sm:max-w-[100px] md:max-w-none break-words leading-tight">
                   {persona.title}
                 </span>
-              </div>
+              </a>
             );
           })}
         </div>
