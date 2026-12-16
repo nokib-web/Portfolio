@@ -1,5 +1,5 @@
 {
-    "buildCommand": "npm run build",
+    "buildCommand": "SEO_SITE_URL=https://nokib.upayache.com npm run build",
     "installCommand": "npm ci --ignore-scripts",
     "cleanUrls": true,
     "trailingSlash": false,
