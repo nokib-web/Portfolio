@@ -1,11 +1,8 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { personas } from '../data/personasData';
 
 const SelectPersona = ({ onViewModeChange }) => {
-  const navigate = useNavigate();
-
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-center items-center px-6 py-12 relative overflow-hidden font-sans">
       {/* Dynamic blurred glow background */}
@@ -31,30 +28,34 @@ const SelectPersona = ({ onViewModeChange }) => {
           transition={{ duration: 0.6 }}
           className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 bg-clip-text text-transparent bg-gradient-to-r from-slate-100 via-slate-300 to-slate-400"
         >
-          Select a Persona
+          Nazmul Hasan Nokib
         </motion.h1>
+        <p lang="bn" className="mb-3 text-slate-300">নাজমুল হাসান নকিব</p>
         <motion.p 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.6 }}
           className="text-slate-400 text-lg md:text-xl font-light"
         >
-          Explore this portfolio through different perspectives tailored to specific contexts.
+          Full-stack developer portfolio, writing, and personal projects.
         </motion.p>
+        <a href="/ecommerce-development" className="inline-block mt-3 text-indigo-200 underline underline-offset-4">
+          E-commerce projects
+        </a>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl w-full z-10">
         {personas.map((persona, index) => {
           const Icon = persona.icon;
           return (
-            <motion.div
+            <motion.a
               key={persona.id}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
               whileHover={{ y: -8, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => navigate(persona.route)}
+              href={persona.route}
               className="cursor-pointer group relative rounded-2xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/85 hover:border-slate-700/80 backdrop-blur-md p-6 flex flex-col justify-between h-80 shadow-2xl transition-all duration-300 overflow-hidden"
             >
               {/* Subtle top hover line using persona gradient */}
@@ -78,7 +79,7 @@ const SelectPersona = ({ onViewModeChange }) => {
                 <span>View Portfolio</span>
                 <span className="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
               </div>
-            </motion.div>
+            </motion.a>
           );
         })}
       </div>

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import mdx from '@mdx-js/rollup'
@@ -14,5 +15,11 @@ export default defineConfig({
   ],
   build: {
     chunkSizeWarningLimit: 2000,
+    rollupOptions: {
+      input: {
+        portfolio: fileURLToPath(new URL('./index.html', import.meta.url)),
+        commerce: fileURLToPath(new URL('./ecommerce-development.html', import.meta.url)),
+      },
+    },
   }
 });
