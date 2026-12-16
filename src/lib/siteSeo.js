@@ -2,7 +2,7 @@ export const site = {
   name: 'Nazmul Hasan Nokib',
   nameBn: 'নাজমুল হাসান নকিব',
   handle: 'nokib-web',
-  defaultOrigin: 'https://nokib.vercel.app',
+  defaultOrigin: 'https://nokib.upayache.com',
   image: '/nokib111.png',
   profiles: ['https://github.com/nokib-web', 'https://www.linkedin.com/in/nazmulhasan-nokib/'],
 };
