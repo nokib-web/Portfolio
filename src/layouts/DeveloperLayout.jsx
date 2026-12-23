@@ -1,110 +1,54 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import Header from '../components/Header';
-import CustomCursor from '../components/Common/CustomCursor';
-import MeshGradient from '../components/Background/MeshGradient';
-import Sidebar from '../components/Sidebar';
 
 const DeveloperLayout = ({ children }) => {
   const [activeSection, setActiveSection] = useState('hero');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  
   const location = useLocation();
-  const isBlogPage = location.pathname.startsWith('/developer/blog') || location.pathname.startsWith('/blog');
 
-  // Handle scroll to hash on route change/initial load
   useEffect(() => {
-      if (location.hash) {
-          const timer = setTimeout(() => {
-              const id = location.hash.replace('#', '');
-              const element = document.getElementById(id);
-              if (element) {
-                  element.scrollIntoView({ behavior: 'smooth' });
-              }
-              setTimeout(() => {
-                  import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
-                      ScrollTrigger.refresh();
-                  });
-              }, 1000);
-          }, 100);
-          return () => clearTimeout(timer);
-      } else if (location.pathname === '/' || location.pathname === '/developer' || location.pathname === '/developer/') {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+    if (location.hash) {
+      const id = location.hash.replace('#', '');
+      const timer = setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+      return () => clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    return undefined;
   }, [location.pathname, location.hash]);
 
   useEffect(() => {
-      const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'education', 'contact', 'stats'];
-      const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-              if (entry.isIntersecting) {
-                  setActiveSection(entry.target.id);
-              }
-          });
-      }, { threshold: [0, 0.2, 0.5], rootMargin: "-40% 0px -55% 0px" });
+    const sections = ['hero', 'currently', 'ventures', 'projects', 'what-i-build', 'behind-the-build', 'skills', 'experience', 'archive', 'articles', 'beyond', 'contact'];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { threshold: [0, 0.2], rootMargin: '-35% 0px -55% 0px' }
+    );
 
-      sections.forEach(id => {
-          const el = document.getElementById(id);
-          if (el) observer.observe(el);
-      });
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
 
-      const handleLoad = () => {
-          import('gsap/ScrollTrigger').then(({ ScrollTrigger }) => {
-              ScrollTrigger.refresh();
-          });
-      };
-      window.addEventListener('load', handleLoad);
-      const timer = setTimeout(handleLoad, 1500);
-
-      return () => {
-          observer.disconnect();
-          window.removeEventListener('load', handleLoad);
-          clearTimeout(timer);
-      };
+    return () => observer.disconnect();
   }, [children]);
 
   return (
-    <div className="min-h-screen bg-background-light dark:bg-background-dark text-slate-850 dark:text-slate-200 transition-colors duration-500 font-body relative overflow-x-hidden selection:bg-primary-500/30 selection:text-primary-600 pb-16">
-      <CustomCursor />
-      <MeshGradient />
-
-      {/* Terminal grid lines background */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#0e74900a_1px,transparent_1px),linear-gradient(to_bottom,#0e74900a_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none z-0" />
-
-      {/* Top minimal header */}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] transition-colors duration-200 pt-16 overflow-x-hidden">
+      <a
+        href="#developer-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:rounded-lg focus:bg-[var(--text)] focus:text-[var(--bg)] focus:px-4 focus:py-2 focus:text-sm"
+      >
+        Skip to main content
+      </a>
       <Header activeSection={activeSection} activePersonaId="developer" />
-
-      {/* Content wrapper with spacer for fixed sidebar */}
-      <div className="flex-1 w-full relative z-10 pt-4 sm:pt-8 lg:pt-12">
-        <div className={`${isBlogPage ? 'w-full' : 'w-full max-w-[1800px] mx-auto px-3 sm:px-6 lg:px-8 transition-all duration-550 ease-out'} flex gap-0 lg:gap-8 relative items-start`}>
-          
-          {!isBlogPage && (
-            <>
-              {/* Actual fixed sidebar */}
-              <Sidebar
-                activeSection={activeSection}
-                isOpen={isSidebarOpen}
-                setIsOpen={setIsSidebarOpen}
-              />
-              {/* Invisible spacer to reserve space in the flex layout for the fixed sidebar */}
-              <div className={`hidden lg:block shrink-0 transition-all duration-550 ease-[cubic-bezier(0.23,1,0.32,1)] ${isSidebarOpen ? 'w-64' : 'w-20'}`} aria-hidden="true" />
-            </>
-          )}
-
-          <main className="flex-1 min-w-0">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-            >
-              {children}
-            </motion.div>
-          </main>
-        </div>
-      </div>
-
-
+      <main id="developer-main" className="w-full min-w-0">
+        {children}
+      </main>
     </div>
   );
 };

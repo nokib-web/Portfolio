@@ -9,7 +9,7 @@
     "accentColor": "text-[#FF5E7E]",
     "bgColor": "bg-[#14131F]",
     "textColor": "text-[#FAF4E8]",
-    "fontFamily": "font-fraunces",
+    "fontFamily": "font-sans",
     "gradient": "from-[#FF5E7E] via-[#FFA94D] to-[#FFD166]",
     "borderColor": "border-[#201D28]"
   },

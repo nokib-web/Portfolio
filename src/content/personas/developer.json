@@ -3,16 +3,16 @@
   "title": "Web Developer",
   "slug": "developer",
   "route": "/developer",
-  "tagline": "Building High-Performance Web Applications",
-  "description": "I design, build, and deploy robust full-stack web applications with modern tech.",
+  "tagline": "Founder, Developer & Technology Entrepreneur",
+  "description": "Founder & CEO of Upay Ache, Co-Founder of NRAT Labs — building software, digital products, and businesses.",
   "theme": {
     "accentColor": "text-cyan-400",
     "bgColor": "bg-slate-950",
     "textColor": "text-slate-200",
-    "fontFamily": "font-mono",
+    "fontFamily": "font-sans",
     "gradient": "from-blue-600 to-cyan-500"
   },
-  "about": "I'm Nazmul Hasan Nokib, a software developer passionate about building performant apps, optimizing databases, and designing intuitive interfaces.",
+  "about": "I'm Nazmul Hasan Nokib, a Dhaka-based technology entrepreneur and full-stack developer. I'm the Founder & CEO of Upay Ache and Co-Founder of NRAT Labs.",
   "projects": [
     {
       "title": "StyleDecor",
