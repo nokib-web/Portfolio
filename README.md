@@ -95,7 +95,7 @@ src/
 
 - **Email:** [nokibnokib1@gmail.com](mailto:nokibnokib1@gmail.com)
 - **WhatsApp:** [+8801910229119](https://wa.me/8801910229119)
-- **LinkedIn:** [Nazmul Hasan Nokib](https://linkedin.com/in/nokib-web)
+- **LinkedIn:** [Nazmul Hasan Nokib](https://www.linkedin.com/in/nazmulhasan-nokib/)
 
 ---
 

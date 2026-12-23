@@ -9,7 +9,7 @@
     "accentColor": "text-lime-700",
     "bgColor": "bg-[#F7FBEB]",
     "textColor": "text-stone-900",
-    "fontFamily": "font-serif",
+    "fontFamily": "font-sans",
     "gradient": "from-lime-300 to-lime-100",
     "borderColor": "border-black",
     "mutedText": "text-stone-600",

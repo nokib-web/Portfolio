@@ -1,201 +1,171 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { X, ArrowLeft } from 'lucide-react';
+import { IDENTITY, PERSONA_CARDS } from '../data/siteContent';
 
-const MobileMenu = ({ isOpen, onClose, activeSection, activePersonaId = 'developer', onSwitchPersonaClick }) => {
-    const location = useLocation();
-    const isBlogPage = location.pathname.startsWith('/developer/blog') || location.pathname.startsWith('/blog');
-
-    const getNavItems = () => {
-        switch (activePersonaId) {
-            case 'writer':
-                return [
-                    { name: "Selected Writing", path: "#essays", id: "essays", icon: "history_edu" },
-                    { name: "About the Writer", path: "#about", id: "about", icon: "person" },
-                    { name: "Send a Letter", path: "#contact", id: "contact", icon: "mail" }
-                ];
-            case 'friend':
-                return [
-                    { name: "Voice Note", path: "#greeting", id: "greeting", icon: "favorite_border" },
-                    { name: "Moments", path: "#moments", id: "moments", icon: "calendar_today" },
-                    { name: "Life in Pixels", path: "#gallery", id: "gallery", icon: "photo_camera" }
-                ];
-            case 'philosopher':
-                return [
-                    { name: "Treatise", path: "#treatise", id: "treatise", icon: "psychology" },
-                    { name: "Expertise", path: "#expertise", id: "expertise", icon: "psychology" }
-                ];
-            default:
-                return [
-                    { name: "Introduction", path: "#hero", id: "hero", icon: "home" },
-                    { name: "About Me", path: "#about", id: "about", icon: "person" },
-                    { name: "Projects", path: "#projects", id: "projects", icon: "code" },
-                    { name: "Skills & Tools", path: "#skills", id: "skills", icon: "handyman" },
-                    { name: "Experience", path: "#experience", id: "experience", icon: "work" },
-                    { name: "Education", path: "#education", id: "education", icon: "school" },
-                    { name: "Contact", path: "#contact", id: "contact", icon: "mail" },
-                    { name: "Stats", path: "#stats", id: "stats", icon: "insights" },
-                    { name: "Blog", path: "/developer/blog", id: "blog", icon: "article" }
-                ];
-        }
+const MobileMenu = ({ isOpen, onClose, activePersonaId = 'developer', onSwitchPersonaClick }) => {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
     };
-
-    const getBrandConfig = () => {
-        switch (activePersonaId) {
-            case 'writer':
-                return { name: 'nokib.write', icon: 'history_edu' };
-            case 'friend':
-                return { name: 'nokib.friend', icon: 'favorite_border' };
-            case 'philosopher':
-                return { name: 'nokib.think', icon: 'psychology' };
-            default:
-                return { name: 'nokib.dev', icon: 'north_east' };
-        }
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKeyDown);
     };
+  }, [isOpen, onClose]);
 
-    const getPersonaHomeLink = () => {
-        switch (activePersonaId) {
-            case 'friend': return '/friend';
-            case 'writer': return '/writer';
-            case 'philosopher': return '/philosopher';
-            case 'developer': return '/developer';
-            default: return '/';
-        }
-    };
+  if (!isOpen) return null;
 
-    const navItems = getNavItems();
-    const brand = getBrandConfig();
-    const personaHome = getPersonaHomeLink();
+  const links =
+    activePersonaId === 'home'
+      ? [
+          { label: 'Work', to: '/developer#projects' },
+          { label: 'Writing', to: '/developer/blog' },
+          { label: 'About', to: '/developer#experience' },
+          { label: 'Contact', href: '#contact' },
+        ]
+      : activePersonaId === 'writer'
+        ? [
+            { label: 'Essays', href: '/writer#essays' },
+            { label: 'From the Desk', href: '/writer#scraps' },
+            { label: 'About', href: '/writer#about' },
+            { label: 'Contact', href: '/writer#contact' },
+          ]
+        : activePersonaId === 'friend'
+          ? [
+              { label: 'Audio Notes', href: '/friend#audio-rack' },
+              { label: 'Stories', href: '/friend#chapters' },
+              { label: 'Rituals', href: '/friend#vibe-check' },
+              { label: 'Photos', href: '/friend#gallery' },
+              { label: 'Say Hi', href: '/friend#contact-box' },
+            ]
+          : activePersonaId === 'philosopher'
+            ? [
+                { label: 'Overview', href: '/philosopher#overview' },
+                { label: 'Realms of Inquiry', href: '/philosopher#realms' },
+                { label: 'Epilogue', href: '/philosopher#epilogue' },
+              ]
+            : [
+                { label: 'Home', href: '/developer#hero' },
+                { label: 'Ventures', href: '/developer#ventures' },
+                { label: 'Selected Work', href: '/developer#projects' },
+                { label: 'Capabilities', href: '/developer#what-i-build' },
+                { label: 'Process', href: '/developer#behind-the-build' },
+                { label: 'Expertise', href: '/developer#skills' },
+                { label: 'Experience', href: '/developer#experience' },
+                { label: 'Archive', href: '/developer#archive' },
+                { label: 'Blog', to: '/developer/blog' },
+                { label: 'Contact', href: '/developer#contact' },
+              ];
 
-    return createPortal(
-        <AnimatePresence>
-            {isOpen && (
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="fixed inset-0 z-[100] md:hidden font-body bg-slate-900/60 backdrop-blur-sm"
-                    onClick={onClose}
-                >
-                    <motion.div
-                        initial={{ x: "100%" }}
-                        animate={{ x: 0 }}
-                        exit={{ x: "100%" }}
-                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                        className="absolute inset-0 bg-white dark:bg-slate-900 flex flex-col"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-                        {/* Header */}
-                        <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
-                            <Link to={personaHome} onClick={onClose} className="flex items-center space-x-2 text-lg font-bold font-display text-slate-900 dark:text-white">
-                                <span className="material-icons-outlined text-primary-500">{brand.icon}</span>
-                                <span>{brand.name}</span>
-                            </Link>
-                            <button
-                                onClick={onClose}
-                                className="p-2 text-slate-500 hover:text-red-500 dark:text-slate-400 dark:hover:text-red-400 transition-colors rounded-full hover:bg-slate-100 dark:hover:bg-slate-800"
-                            >
-                                <span className="material-icons-outlined text-2xl">close</span>
-                            </button>
-                        </div>
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] md:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+    >
+      <button
+        type="button"
+        aria-label="Close menu"
+        onClick={onClose}
+        className="absolute inset-0 bg-black/45 backdrop-blur-xs"
+      />
+      <div className="relative ml-auto w-full max-w-[320px] h-full bg-[var(--surface)] text-[var(--text)] border-l border-[var(--border)] flex flex-col shadow-2xl">
+        <div className="flex items-center justify-between px-5 h-16 border-b border-[var(--border)]">
+          <Link to="/" onClick={onClose} className="font-heading text-[17px] font-semibold">
+            Nokib<span className="text-[var(--accent)]">.</span>
+          </Link>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[var(--border)]"
+          >
+            <X className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
+          </button>
+        </div>
 
-                        {/* Menu Items */}
-                        <div className="flex-1 overflow-y-auto py-8 px-6 space-y-2">
-                            {navItems.map((item) => {
-                                const isActive = item.id === 'blog' ? isBlogPage : (activeSection === item.id && !isBlogPage);
-                                const isExternal = item.path.startsWith('http');
-                                const isRoute = item.path.startsWith('/');
+        <nav className="flex-1 overflow-y-auto px-4 py-5 space-y-1">
+          {activePersonaId !== 'home' && (
+            <Link
+              to="/"
+              onClick={onClose}
+              className="flex items-center gap-2 min-h-[44px] px-3 rounded-lg text-[14px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]"
+            >
+              <ArrowLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+              <span>Main Homepage</span>
+            </Link>
+          )}
 
-                                if (isRoute) {
-                                    return (
-                                        <Link
-                                            key={item.name}
-                                            to={item.path}
-                                            onClick={onClose}
-                                            className={`flex items-center px-6 py-4 text-lg font-medium rounded-2xl transition-all duration-300 ${isActive
-                                                ? "bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shadow-sm"
-                                                : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200"
-                                                }`}
-                                        >
-                                            <span className="material-icons-outlined mr-4 opacity-70">{item.icon}</span>
-                                            {item.name}
-                                        </Link>
-                                    );
-                                }
+          {links.map((item) =>
+            item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={onClose}
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-medium hover:bg-[var(--bg)] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={onClose}
+                className="flex items-center min-h-[44px] px-3 rounded-lg text-[15px] font-medium hover:bg-[var(--bg)] transition-colors"
+              >
+                {item.label}
+              </a>
+            )
+          )}
 
-                                return (
-                                    <a
-                                        key={item.name}
-                                        href={isBlogPage && !isExternal ? `/developer/${item.path}` : item.path}
-                                        onClick={onClose}
-                                        className={`flex items-center px-6 py-4 text-lg font-medium rounded-2xl transition-all duration-300 ${isActive
-                                            ? "bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400 shadow-sm"
-                                            : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200"
-                                            }`}
-                                    >
-                                        <span className="material-icons-outlined mr-4 opacity-70">{item.icon}</span>
-                                        {item.name}
-                                    </a>
-                                );
-                            })}
+          <div className="my-4 h-px bg-[var(--border)]" />
+          <p className="px-3 pb-1 text-[12px] font-medium text-[var(--text-secondary)]">
+            Four sides of me
+          </p>
 
-                            {onSwitchPersonaClick && (
-                                <button
-                                    onClick={onSwitchPersonaClick}
-                                    className="flex items-center w-full px-6 py-4 text-lg font-medium rounded-2xl text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-200 transition-all duration-300 border-t border-slate-100 dark:border-slate-800/80 mt-4 pt-4"
-                                >
-                                    <span className="material-icons-outlined mr-4 opacity-70">switch_account</span>
-                                    <span>Switch Persona</span>
-                                </button>
-                            )}
-                        </div>
+          {PERSONA_CARDS.map((card) => (
+            <Link
+              key={card.id}
+              to={card.route}
+              onClick={onClose}
+              className={`flex items-center justify-between min-h-[44px] px-3 rounded-lg text-[14px] transition-colors ${
+                activePersonaId === card.id
+                  ? 'font-semibold text-[var(--accent)] bg-[var(--accent)]/5'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg)] hover:text-[var(--text)]'
+              }`}
+            >
+              <span>{card.displayTitle}</span>
+              <span className="text-[12px] opacity-60">{card.number}</span>
+            </Link>
+          ))}
 
-                        {/* Footer Links */}
-                        <div className="p-6 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                            <div className="flex justify-center space-x-6">
-                                <a
-                                    href="https://drive.google.com/file/d/1DzzReSIxO0LUPYU5si0p-7c4Hy4ypEOY/view"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex flex-col items-center space-y-1 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                                >
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-full shadow-sm">
-                                        <span className="material-icons-outlined">description</span>
-                                    </div>
-                                    <span className="text-xs font-medium">Resume</span>
-                                </a>
-                                <a
-                                    href="https://www.linkedin.com/in/nazmulhasan-nokib/"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex flex-col items-center space-y-1 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                                >
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-full shadow-sm">
-                                        <span className="material-icons-outlined">work</span>
-                                    </div>
-                                    <span className="text-xs font-medium">LinkedIn</span>
-                                </a>
-                                <a
-                                    href="https://github.com/nokib-web"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex flex-col items-center space-y-1 text-slate-600 dark:text-slate-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                                >
-                                    <div className="p-3 bg-white dark:bg-slate-800 rounded-full shadow-sm">
-                                        <span className="material-icons-outlined">code</span>
-                                    </div>
-                                    <span className="text-xs font-medium">Github</span>
-                                </a>
-                            </div>
-                        </div>
-                    </motion.div>
-                </motion.div>
-            )}
-        </AnimatePresence>,
-        document.body
-    );
+          {onSwitchPersonaClick && (
+            <button
+              type="button"
+              onClick={onSwitchPersonaClick}
+              className="mt-4 w-full min-h-[44px] rounded-xl border border-[var(--border)] text-[14px] font-medium hover:bg-[var(--bg)] transition-colors"
+            >
+              Switch Persona
+            </button>
+          )}
+        </nav>
+
+        <div className="p-5 border-t border-[var(--border)] flex items-center justify-between text-[13px] text-[var(--text-secondary)]">
+          <a href={IDENTITY.github} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text)]">GitHub</a>
+          <a href={IDENTITY.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text)]">LinkedIn</a>
+          <a href={IDENTITY.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--text)]">Resume</a>
+        </div>
+      </div>
+    </div>,
+    document.body
+  );
 };
 
 export default MobileMenu;

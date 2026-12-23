@@ -1,19 +1,36 @@
 import React from 'react';
+import { EDUCATION } from '../data/siteContent';
 
 const Education = () => {
-    return (
-        <div className="w-full">
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-6">Education</h2>
-            <div className="bg-white dark:bg-gray-800 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700">
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white">Bachelor of Business Administration(BBA Honors)</h3>
-                <p className="text-primary font-medium mt-1"></p>
-                <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">2021 - 2025</p>
-                <p className="mt-4 text-gray-600 dark:text-gray-300">
-                    Graduated with Honors. Specialized in Accounting and Information System.
-                </p>
+  return (
+    <div className="w-full pt-12 mt-12 border-t border-[var(--border)]">
+      <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-6">
+        Education
+      </p>
+
+      <div className="space-y-6">
+        {EDUCATION.map((item) => (
+          <article
+            key={item.degree}
+            className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-start"
+          >
+            <div className="md:col-span-3">
+              <span className="text-[14px] font-medium text-[var(--text-secondary)]">
+                {item.period}
+              </span>
             </div>
-        </div>
-    );
+            <div className="md:col-span-9">
+              <h3 className="heading-card text-[var(--text)]">{item.degree}</h3>
+              <p className="text-[14px] font-medium text-[var(--accent)] mt-0.5">{item.major}</p>
+              <p className="mt-2 text-[15px] text-[var(--text-secondary)] leading-[1.7] max-w-[60ch]">
+                {item.description}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
 };
 
 export default Education;

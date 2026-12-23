@@ -1,4 +1,4 @@
-import { getProfileData, getSeoTags, site } from './siteSeo';
+import { getEntityGraph, getSeoTags, site } from './siteSeo';
 
 export function getSiteOrigin() {
   return document.querySelector('meta[name="portfolio-origin"]')?.content || site.defaultOrigin;
@@ -19,7 +19,13 @@ export function updateDocumentSeo(seo) {
     const json = document.createElement('script');
     json.type = 'application/ld+json';
     json.setAttribute('data-page-seo', '');
-    json.textContent = JSON.stringify(getProfileData(getSiteOrigin()));
+    json.textContent = JSON.stringify(getEntityGraph(getSiteOrigin()));
+    document.head.append(json);
+  } else if (seo.articleSchema) {
+    const json = document.createElement('script');
+    json.type = 'application/ld+json';
+    json.setAttribute('data-page-seo', '');
+    json.textContent = JSON.stringify(seo.articleSchema);
     document.head.append(json);
   }
 }
